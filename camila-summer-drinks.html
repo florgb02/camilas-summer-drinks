@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camila's Summer Drinks</title>
+<style>
+  *,*::before,*::after { box-sizing: border-box; }
+  html,body { margin: 0; padding: 0; }
+  img,svg { display: block; max-width: 100%; }
+  button { font: inherit; }
+</style>
+</head>
+<body>
+<style>
+  :root {
+    /* Sun-poster palette */
+    --coral:   #FF4E77;
+    --tangerine:#FF8A3D;
+    --sun:     #FFC93C;
+    --aqua:    #16C0C0;
+    --grape:   #3B1D53;
+
+    /* semantic tokens (light / poolside daytime) */
+    --ink:     #3B1D53;
+    --muted:   #8A6F94;
+    --paper:   #FFF3E4;
+    --paper-2: #FFE7D0;
+    --card:    #FFFFFF;
+    --card-line: rgba(59,29,83,0.10);
+    --shadow:  rgba(59,29,83,0.16);
+    --nav-bg:  rgba(255,243,228,0.82);
+
+    --font-display: 'Futura','Century Gothic','Gill Sans','Trebuchet MS','Segoe UI',sans-serif;
+    --font-body: 'Avenir Next','Avenir','Segoe UI',system-ui,-apple-system,sans-serif;
+    --font-script: 'Snell Roundhand','Brush Script MT','Segoe Script',cursive;
+
+    --maxw: 1120px;
+    --r: 22px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:     #FFEAF1;
+      --muted:   #D3AEE0;
+      --paper:   #23103A;
+      --paper-2: #2E1348;
+      --card:    #351652;
+      --card-line: rgba(255,255,255,0.10);
+      --shadow:  rgba(0,0,0,0.45);
+      --nav-bg:  rgba(35,16,58,0.80);
+    }
+  }
+  :root[data-theme="light"] {
+    --ink:#3B1D53; --muted:#8A6F94; --paper:#FFF3E4; --paper-2:#FFE7D0;
+    --card:#FFFFFF; --card-line:rgba(59,29,83,0.10); --shadow:rgba(59,29,83,0.16);
+    --nav-bg:rgba(255,243,228,0.82);
+  }
+  :root[data-theme="dark"] {
+    --ink:#FFEAF1; --muted:#D3AEE0; --paper:#23103A; --paper-2:#2E1348;
+    --card:#351652; --card-line:rgba(255,255,255,0.10); --shadow:rgba(0,0,0,0.45);
+    --nav-bg:rgba(35,16,58,0.80);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-weight: 700;
+    font-size: 0.72rem;
+    color: var(--coral);
+  }
+
+  h1,h2,h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(10px);
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--card-line);
+  }
+  .nav-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 12px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    font-family: var(--font-script);
+    font-size: 1.9rem; line-height: 1; color: var(--coral);
+    text-decoration: none; padding-top: 4px;
+  }
+  .brand span { color: var(--aqua); }
+  .nav-links { display: flex; gap: 8px; align-items: center; }
+  .nav-links a {
+    font-family: var(--font-display); text-transform: uppercase;
+    letter-spacing: 0.12em; font-size: 0.74rem; font-weight: 700;
+    text-decoration: none; color: var(--ink);
+    padding: 9px 14px; border-radius: 999px; transition: background .2s, color .2s;
+  }
+  .nav-links a:hover { background: var(--sun); color: var(--grape); }
+  .nav-links a.cta { background: var(--coral); color: #fff; }
+  .nav-links a.cta:hover { background: var(--grape); color: #fff; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 30px 0 48px; }
+  .sunburst {
+    position: absolute; top: -30%; left: 50%; width: 150vmax; height: 150vmax;
+    transform: translateX(-50%);
+    background: repeating-conic-gradient(from 0deg,
+      rgba(255,201,60,0.55) 0deg 9deg,
+      rgba(255,138,61,0.35) 9deg 18deg);
+    -webkit-mask-image: radial-gradient(circle at center, #000 0%, transparent 62%);
+    mask-image: radial-gradient(circle at center, #000 0%, transparent 62%);
+    animation: spin 90s linear infinite;
+    z-index: 0; opacity: .8; pointer-events: none;
+  }
+  @media (prefers-color-scheme: dark) { .sunburst { opacity: .35; } }
+  :root[data-theme="dark"] .sunburst { opacity: .35; }
+  @keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
+
+  .hero-grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 0.92; text-transform: uppercase; letter-spacing: -0.01em;
+    color: var(--grape);
+  }
+  :root[data-theme="dark"] .hero-copy h1,
+  .hero-copy h1 { color: var(--grape); }
+  @media (prefers-color-scheme: dark) { .hero-copy h1 { color: var(--ink); } }
+  :root[data-theme="dark"] .hero-copy h1 { color: var(--ink); }
+  :root[data-theme="light"] .hero-copy h1 { color: var(--grape); }
+
+  .hero-copy h1 .pop {
+    display: inline-block;
+    background: linear-gradient(100deg, var(--coral), var(--tangerine) 55%, var(--sun));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-copy p.lede {
+    font-size: 1.12rem; line-height: 1.55; max-width: 34ch;
+    margin: 18px 0 26px; color: var(--ink);
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn {
+    font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    border: none; text-decoration: none;
+    padding: 14px 22px; border-radius: 999px;
+    transition: transform .15s, box-shadow .2s, background .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: var(--coral); color: #fff; box-shadow: 0 8px 20px rgba(255,78,119,0.35); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(255,78,119,0.45); }
+  .btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--aqua); }
+  .btn-ghost:hover { background: var(--aqua); color: #fff; transform: translateY(-2px); }
+
+  .hero-star { display: flex; justify-content: center; }
+  .floaty { animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-14px) rotate(1deg); } }
+  .hero-star svg { width: min(360px, 78vw); height: auto; filter: drop-shadow(0 24px 30px var(--shadow)); }
+
+  /* ---------- Section ---------- */
+  section.block { padding: 46px 0; }
+  .sec-head { text-align: center; margin-bottom: 30px; }
+  .sec-head h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); text-transform: uppercase; color: var(--ink); }
+  .sec-head p { color: var(--muted); margin: 10px auto 0; max-width: 52ch; }
+
+  /* ---------- Menu grid ---------- */
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .drink-card {
+    position: relative; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--card-line);
+    border-radius: var(--r); padding: 22px 20px 24px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .25s;
+  }
+  .drink-card::before {
+    content:""; position:absolute; inset:0 0 auto 0; height: 8px;
+    background: var(--cardaccent, var(--coral));
+  }
+  .drink-card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px var(--shadow); }
+  .drink-card:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+  .drink-card svg { width: 128px; height: 172px; margin: 8px 0 6px; }
+  .drink-card .kicker {
+    font-family: var(--font-display); text-transform: uppercase; letter-spacing: .14em;
+    font-size: .64rem; font-weight: 700; color: var(--muted);
+  }
+  .drink-card h3 { font-size: 1.32rem; text-transform: uppercase; margin: 4px 0 6px; color: var(--ink); }
+  .drink-card p { font-size: .92rem; color: var(--muted); margin: 0 0 12px; line-height: 1.45; }
+  .drink-card .go {
+    margin-top: auto; font-family: var(--font-display); text-transform: uppercase;
+    letter-spacing: .1em; font-weight: 700; font-size: .74rem; color: var(--coral);
+  }
+  .badge-featured {
+    position: absolute; top: 14px; right: -34px; transform: rotate(45deg);
+    background: var(--sun); color: var(--grape);
+    font-family: var(--font-display); font-weight: 700; letter-spacing: .12em;
+    font-size: .58rem; text-transform: uppercase; padding: 5px 40px;
+  }
+
+  /* ---------- Detail page ---------- */
+  .back {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-family: var(--font-display); text-transform: uppercase; letter-spacing: .12em;
+    font-weight: 700; font-size: .74rem; color: var(--aqua); margin: 26px 0 8px;
+  }
+  .back:hover { color: var(--coral); }
+  .detail {
+    display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: start;
+    padding: 12px 0 60px;
+  }
+  .detail-visual {
+    background: linear-gradient(160deg, var(--paper-2), transparent);
+    border: 1px solid var(--card-line); border-radius: var(--r);
+    padding: 30px; display: flex; justify-content: center; align-items: center;
+    position: sticky; top: 88px;
+  }
+  .detail-visual svg { width: min(280px, 70vw); height: auto; filter: drop-shadow(0 20px 26px var(--shadow)); }
+  .detail-copy h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); text-transform: uppercase; color: var(--ink); }
+  .detail-copy .tagline { font-family: var(--font-script); font-size: 1.55rem; color: var(--coral); margin: 4px 0 18px; }
+  .meta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .chip {
+    background: var(--paper-2); color: var(--ink); border-radius: 999px;
+    padding: 7px 14px; font-size: .78rem; font-weight: 600;
+    display: inline-flex; gap: 6px; align-items: center;
+  }
+  .recipe-cols { display: grid; grid-template-columns: 1fr 1.3fr; gap: 30px; margin-top: 6px; }
+  .recipe-cols h3 {
+    font-size: 1rem; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--tangerine); margin-bottom: 12px;
+    padding-bottom: 8px; border-bottom: 2px dotted var(--card-line);
+  }
+  ul.ingredients { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ul.ingredients li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.4; }
+  ul.ingredients li::before { content: "🍹"; font-size: .95rem; }
+  ol.steps { margin: 0; padding: 0; counter-reset: step; list-style: none; display: grid; gap: 14px; }
+  ol.steps li { position: relative; padding-left: 44px; line-height: 1.5; }
+  ol.steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: -2px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--coral); color: #fff; font-family: var(--font-display); font-weight: 700;
+    display: grid; place-items: center; font-size: .9rem;
+  }
+  .funfact {
+    margin-top: 26px; background: var(--paper-2); border-radius: var(--r);
+    padding: 18px 20px; border-left: 5px solid var(--sun);
+  }
+  .funfact strong { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .1em; font-size: .74rem; color: var(--tangerine); }
+  .funfact p { margin: 6px 0 0; line-height: 1.5; }
+
+  /* ---------- Quiz ---------- */
+  .quiz { padding: 30px 0 70px; text-align: center; }
+  .quiz .sec-head { margin-bottom: 22px; }
+  .result-card {
+    max-width: 560px; margin: 0 auto; background: var(--card);
+    border: 1px solid var(--card-line); border-radius: 28px;
+    padding: 34px 30px 38px; box-shadow: 0 24px 50px var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .result-card::before {
+    content:""; position: absolute; inset: 0 0 auto 0; height: 10px;
+    background: linear-gradient(90deg, var(--coral), var(--tangerine), var(--sun), var(--aqua));
+  }
+  .result-card .pers {
+    font-family: var(--font-display); text-transform: uppercase; letter-spacing: .16em;
+    font-size: .8rem; font-weight: 700; color: var(--aqua);
+  }
+  .result-card svg { width: 150px; height: 200px; margin: 8px 0; animation: pour .5s ease; }
+  @keyframes pour { from { transform: translateY(-16px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+  .result-card h2 { font-size: 2.2rem; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+  .result-card .desc { color: var(--muted); line-height: 1.55; max-width: 42ch; margin: 0 auto 22px; }
+  .quiz-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .refresh-note { margin-top: 18px; font-size: .82rem; color: var(--muted); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--grape); color: #FFEAF1; margin-top: 20px;
+    padding: 34px 0; text-align: center;
+  }
+  @media (prefers-color-scheme: dark) { footer { background: #180a29; } }
+  :root[data-theme="dark"] footer { background: #180a29; }
+  footer .brand { font-size: 2.1rem; }
+  footer p { margin: 10px 0 0; color: rgba(255,234,241,0.7); font-size: .86rem; }
+
+  /* view transitions */
+  #app { animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-copy p.lede { margin-left: auto; margin-right: auto; }
+    .hero-cta { justify-content: center; }
+    .hero-star { order: -1; }
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .detail { grid-template-columns: 1fr; }
+    .detail-visual { position: static; }
+    .recipe-cols { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .nav-links a:not(.cta) { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#/">Camila<span>'s</span></a>
+    <div class="nav-links">
+      <a href="#/">Menu</a>
+      <a href="#/quiz" class="cta">Find My Drink</a>
+    </div>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="brand">Camila<span style="color:var(--sun)">'s</span></div>
+  <p>Sunshine in a glass, zero proof, all summer. Made with 🧡 and a lot of ice.</p>
+</footer>
+
+<script>
+/* ---------------- Drink SVG builder ---------------- */
+function glassSVG(d, opts) {
+  opts = opts || {};
+  const uid = d.id + (opts.tag || '');
+  const shades = opts.sunglasses ? sunglassesSVG() : '';
+  const garnish = garnishSVG(d.garnish);
+  const straw = opts.noStraw ? '' : strawSVG(d.strawColor || '#ffffff');
+  // Glass interior clip so liquid stays inside
+  return `
+  <svg viewBox="0 0 200 300" role="img" aria-label="${d.name} in a glass">
+    <defs>
+      <linearGradient id="liq-${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${d.liquid[0]}"/>
+        <stop offset="55%" stop-color="${d.liquid[1]}"/>
+        <stop offset="100%" stop-color="${d.liquid[2] || d.liquid[1]}"/>
+      </linearGradient>
+      <clipPath id="clip-${uid}">
+        <path d="M55 92 L145 92 L131 258 Q130 272 116 272 L84 272 Q70 272 69 258 Z"/>
+      </clipPath>
+    </defs>
+
+    <!-- glass shadow ellipse -->
+    <ellipse cx="100" cy="286" rx="46" ry="8" fill="rgba(0,0,0,0.12)"/>
+
+    <!-- back of glass -->
+    <path d="M52 88 L148 88 L133 258 Q132 276 114 276 L86 276 Q68 276 67 258 Z"
+          fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+
+    <!-- liquid -->
+    <g clip-path="url(#clip-${uid})">
+      <rect x="50" y="${opts.full ? 92 : 118}" width="100" height="200" fill="url(#liq-${uid})"/>
+      <!-- bubbles -->
+      <circle cx="84" cy="200" r="3" fill="rgba(255,255,255,0.55)"/>
+      <circle cx="112" cy="230" r="2.4" fill="rgba(255,255,255,0.5)"/>
+      <circle cx="96" cy="170" r="2" fill="rgba(255,255,255,0.5)"/>
+      <!-- ice cubes -->
+      <rect x="78" y="132" width="24" height="24" rx="4" transform="rotate(12 90 144)" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+      <rect x="104" y="150" width="22" height="22" rx="4" transform="rotate(-14 115 161)" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+    </g>
+
+    <!-- rim -->
+    <ellipse cx="100" cy="90" rx="48" ry="10" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="3"/>
+    <ellipse cx="100" cy="${opts.full ? 92 : 118}" rx="${opts.full ? 47 : 46}" ry="${opts.full ? 9 : 8}" fill="${d.liquid[0]}" opacity="0.9"/>
+
+    <!-- glass front highlight -->
+    <path d="M64 100 L74 250" stroke="rgba(255,255,255,0.55)" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    ${straw}
+    ${garnish}
+    ${shades}
+  </svg>`;
+}
+
+function strawSVG(color) {
+  return `<rect x="118" y="40" width="9" height="120" rx="4" transform="rotate(14 122 100)" fill="${color}" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>`;
+}
+
+function sunglassesSVG() {
+  // black shades resting on the rim, with attitude
+  return `
+  <g transform="translate(100 96) rotate(-6)">
+    <rect x="-46" y="-2" width="34" height="24" rx="11" fill="#161016"/>
+    <rect x="12" y="-2" width="34" height="24" rx="11" fill="#161016"/>
+    <path d="M-12 4 Q0 -2 12 4" stroke="#161016" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <rect x="-42" y="2" width="12" height="6" rx="3" fill="rgba(255,255,255,0.35)"/>
+    <rect x="16" y="2" width="12" height="6" rx="3" fill="rgba(255,255,255,0.30)"/>
+  </g>`;
+}
+
+function garnishSVG(type) {
+  switch (type) {
+    case 'cherries':
+      return `<g transform="translate(128 78)">
+        <path d="M0 -22 Q6 -34 16 -30" stroke="#7a3d12" stroke-width="2.5" fill="none"/>
+        <path d="M2 -22 Q10 -30 20 -22" stroke="#7a3d12" stroke-width="2.5" fill="none"/>
+        <circle cx="0" cy="0" r="9" fill="#E51D44"/><circle cx="18" cy="-2" r="9" fill="#C41236"/>
+        <circle cx="-3" cy="-3" r="2.5" fill="rgba(255,255,255,0.6)"/></g>`;
+    case 'citrus':
+      return `<g transform="translate(122 84) rotate(20)">
+        <circle cx="0" cy="0" r="20" fill="#FFE45E"/><circle cx="0" cy="0" r="15" fill="#FFF3B0"/>
+        <g stroke="#FFD23F" stroke-width="2">
+          <line x1="0" y1="-15" x2="0" y2="15"/><line x1="-15" y1="0" x2="15" y2="0"/>
+          <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/></g>
+        <circle cx="0" cy="0" r="20" fill="none" stroke="#F5A623" stroke-width="3"/></g>`;
+    case 'lime':
+      return `<g transform="translate(122 84) rotate(20)">
+        <circle cx="0" cy="0" r="18" fill="#A7D948"/><circle cx="0" cy="0" r="13" fill="#E4F7C7"/>
+        <g stroke="#8FC63D" stroke-width="2">
+          <line x1="0" y1="-13" x2="0" y2="13"/><line x1="-13" y1="0" x2="13" y2="0"/>
+          <line x1="-9" y1="-9" x2="9" y2="9"/><line x1="-9" y1="9" x2="9" y2="-9"/></g>
+        <circle cx="0" cy="0" r="18" fill="none" stroke="#5FA524" stroke-width="3"/></g>`;
+    case 'strawberry':
+      return `<g transform="translate(124 80)">
+        <path d="M0 -14 L14 -14 L18 -6 Q9 16 9 16 Q9 16 -4 -6 Z" fill="#E51D44"/>
+        <path d="M-2 -16 L16 -16 L10 -8 Z" fill="#3FA34D"/>
+        <circle cx="4" cy="-2" r="1.3" fill="#ffe"/><circle cx="9" cy="4" r="1.3" fill="#ffe"/><circle cx="0" cy="4" r="1.3" fill="#ffe"/></g>`;
+    case 'watermelon':
+      return `<g transform="translate(122 80) rotate(12)">
+        <path d="M0 0 L34 0 A17 17 0 0 1 0 0 Z" fill="#E51D44"/>
+        <path d="M0 0 L34 0 A17 17 0 0 1 0 0 Z" fill="none" stroke="#7FCF4B" stroke-width="4"/>
+        <path d="M2 0 L32 0" stroke="#F6F6F6" stroke-width="3"/>
+        <circle cx="12" cy="4" r="1.5" fill="#241"/><circle cx="20" cy="6" r="1.5" fill="#241"/><circle cx="16" cy="9" r="1.5" fill="#241"/></g>`;
+    case 'pineapple':
+      return `<g transform="translate(120 74)">
+        <path d="M0 -6 L-6 -30 M8 -6 L8 -34 M16 -6 L22 -30" stroke="#3FA34D" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-6 -4 L22 -4 L16 20 Q8 24 0 20 Z" fill="#FFC93C"/>
+        <g stroke="#E39A0C" stroke-width="1.6"><line x1="-2" y1="0" x2="14" y2="16"/><line x1="14" y1="0" x2="-2" y2="14"/></g></g>`;
+    case 'cucumber':
+      return `<g transform="translate(124 82)">
+        <circle cx="0" cy="0" r="15" fill="#CDE8A6"/><circle cx="0" cy="0" r="15" fill="none" stroke="#5FA524" stroke-width="4"/>
+        <circle cx="0" cy="0" r="9" fill="#E8F6CE"/>
+        <circle cx="-3" cy="-2" r="1.4" fill="#8FC63D"/><circle cx="3" cy="2" r="1.4" fill="#8FC63D"/><circle cx="2" cy="-4" r="1.4" fill="#8FC63D"/></g>`;
+    case 'umbrella':
+      return `<g transform="translate(126 60) rotate(18)">
+        <line x1="0" y1="0" x2="4" y2="60" stroke="#7a3d12" stroke-width="2.5"/>
+        <path d="M-26 2 Q0 -20 26 2 Z" fill="#FF4E77"/>
+        <path d="M-26 2 Q-13 -9 0 2 Z" fill="#16C0C0"/>
+        <path d="M0 2 Q13 -9 26 2 Z" fill="#FFC93C"/>
+        <circle cx="0" cy="0" r="3" fill="#3B1D53"/></g>`;
+    default:
+      return `<g transform="translate(124 82)"><path d="M0 -12 Q10 -20 8 -4 Q18 -8 6 4 Q14 10 0 6 Q-14 10 -6 4 Q-18 -8 -8 -4 Q-10 -20 0 -12Z" fill="#3FA34D"/></g>`;
+  }
+}
+
+/* ---------------- Drink data ---------------- */
+const DRINKS = [
+  {
+    id: 'sunset-sparkler',
+    name: "Camila's Sunset Sparkler",
+    kicker: 'The Signature',
+    featured: true,
+    accent: '#FF8A3D',
+    liquid: ['#FFD23F', '#FF8A3D', '#FF4E77'],
+    garnish: 'umbrella',
+    strawColor: '#FF4E77',
+    tagline: 'The one in the sunglasses.',
+    time: '5 min',
+    serves: '1',
+    difficulty: 'Easy',
+    persona: 'The Showstopper',
+    personaDesc: "You walk into a party and the party gets better. Bold, warm, and impossible to ignore — you're the sunset everyone stops to watch.",
+    blurb: 'Layered orange-mango-cherry stunner. Too cool for the sun.',
+    ingredients: [
+      '4 oz chilled orange juice',
+      '2 oz mango nectar',
+      '2 oz lemon-lime soda or sparkling water',
+      '1 tbsp grenadine (for the sunset drop)',
+      'Ice, an orange wheel, and a cocktail umbrella'
+    ],
+    steps: [
+      'Fill a tall glass to the top with ice.',
+      'Pour in the orange juice, then the mango nectar.',
+      'Top with lemon-lime soda and stir once, gently.',
+      'Slowly drizzle grenadine down the inside of the glass so it sinks and blooms into a sunset.',
+      'Garnish with an orange wheel and umbrella. Add sunglasses if the drink insists.'
+    ],
+    fact: 'The "sunset" effect works because grenadine is denser than juice, so it sinks before it mixes. Pour slow and let physics do the styling.'
+  },
+  {
+    id: 'shirley-temple',
+    name: 'Shirley Temple',
+    kicker: 'The Classic',
+    accent: '#FF4E77',
+    liquid: ['#FF6B8A', '#E51D44', '#B00E34'],
+    garnish: 'cherries',
+    strawColor: '#FFC93C',
+    tagline: 'The original kid-at-the-bar icon.',
+    time: '3 min',
+    serves: '1',
+    difficulty: 'Very easy',
+    persona: 'The Sweet Classic',
+    personaDesc: "Timeless and a little nostalgic. You keep the group together, you remember everyone's birthday, and you always order extra cherries.",
+    blurb: 'Lemon-lime soda, a splash of grenadine, and all the cherries.',
+    ingredients: [
+      '6 oz lemon-lime soda (or ginger ale)',
+      '1/2 oz grenadine',
+      '2–3 maraschino cherries',
+      'An orange slice',
+      'Plenty of ice'
+    ],
+    steps: [
+      'Fill a glass with ice.',
+      'Pour in the lemon-lime soda almost to the top.',
+      'Add the grenadine and give it one slow stir for a pink gradient.',
+      'Drop in the maraschino cherries and hook an orange slice on the rim.',
+      'Serve with a fun straw. Bonus points for a paper umbrella.'
+    ],
+    fact: 'The drink was named for child film star Shirley Temple in the 1930s. She reportedly found it far too sweet and never liked being associated with it.'
+  },
+  {
+    id: 'virgin-pina-colada',
+    name: 'Virgin Piña Colada',
+    kicker: 'The Tropics',
+    accent: '#FFC93C',
+    liquid: ['#FFF4D6', '#FFE39A', '#FFD23F'],
+    garnish: 'pineapple',
+    strawColor: '#16C0C0',
+    tagline: 'A beach vacation you can drink.',
+    time: '5 min',
+    serves: '2',
+    difficulty: 'Easy',
+    persona: 'The Beach Dreamer',
+    personaDesc: "Half of you is always on an island somewhere. Calm, creamy, and endlessly easygoing — you turn any afternoon into a getaway.",
+    blurb: 'Creamy coconut and pineapple, blended with a mountain of ice.',
+    ingredients: [
+      '1 cup frozen pineapple chunks',
+      '1/2 cup coconut cream (or coconut milk)',
+      '1/2 cup pineapple juice',
+      '1 tbsp lime juice',
+      '1 cup ice, plus a pineapple wedge and cherry'
+    ],
+    steps: [
+      'Add pineapple, coconut cream, pineapple juice, lime, and ice to a blender.',
+      'Blend on high until thick and completely smooth.',
+      'Pour into a chilled hurricane glass.',
+      'Perch a pineapple wedge and cherry on the rim.',
+      'Sip slowly and pretend you hear waves.'
+    ],
+    fact: '"Piña colada" is Spanish for "strained pineapple." Skip the rum and you keep every bit of the tropical flavor.'
+  },
+  {
+    id: 'blue-lagoon',
+    name: 'Blue Lagoon Cooler',
+    kicker: 'The Adventure',
+    accent: '#16C0C0',
+    liquid: ['#5FE0E8', '#16C0C0', '#0E8FB5'],
+    garnish: 'lime',
+    strawColor: '#FFC93C',
+    tagline: 'Pool water, but make it delicious.',
+    time: '4 min',
+    serves: '1',
+    difficulty: 'Easy',
+    persona: 'The Adventurer',
+    personaDesc: "You say yes first and ask questions later. Electric, curious, and never boring — you're the reason the summer had a story worth telling.",
+    blurb: 'Electric-blue lemonade with a citrus kick.',
+    ingredients: [
+      '1 oz blue curaçao syrup (non-alcoholic) or blue raspberry syrup',
+      '4 oz lemonade',
+      '2 oz sparkling water',
+      '1 tsp fresh lime juice',
+      'Ice and a lime wheel'
+    ],
+    steps: [
+      'Fill a tall glass with ice.',
+      'Pour in the blue syrup and lemonade.',
+      'Add lime juice and top with sparkling water.',
+      'Stir gently to a bright lagoon blue.',
+      'Garnish with a lime wheel and a bendy straw.'
+    ],
+    fact: 'The color comes entirely from the blue syrup. Blue curaçao originally got its hue from added coloring, not the fruit, which is actually green.'
+  },
+  {
+    id: 'strawberry-lemonade',
+    name: 'Strawberry Lemonade',
+    kicker: 'The Porch Sipper',
+    accent: '#FF4E77',
+    liquid: ['#FF9EB5', '#FF4E77', '#E51D44'],
+    garnish: 'strawberry',
+    strawColor: '#FFF4D6',
+    tagline: 'Sunshine with a pucker.',
+    time: '8 min',
+    serves: '4',
+    difficulty: 'Easy',
+    persona: 'The Sunshine',
+    personaDesc: "Warm, bright, and a little bit tart in the best way. People feel better just being around you — and you always tell it straight.",
+    blurb: 'Fresh-muddled berries, real lemons, a pitcher for the porch.',
+    ingredients: [
+      '1 cup fresh strawberries, hulled',
+      '3/4 cup fresh lemon juice (about 5 lemons)',
+      '1/2 cup sugar (or honey)',
+      '4 cups cold water',
+      'Ice, lemon slices, and extra berries'
+    ],
+    steps: [
+      'Blend the strawberries with 1 cup of the water until smooth.',
+      'Stir the sugar into the lemon juice until dissolved.',
+      'Combine the strawberry purée, lemon mix, and remaining water in a pitcher.',
+      'Taste and adjust sweetness, then chill for 20 minutes.',
+      'Serve over lots of ice with lemon slices and a whole strawberry.'
+    ],
+    fact: 'Muddling the berries instead of straining keeps the flesh in the glass, so the color stays vivid and the flavor tastes freshly picked.'
+  },
+  {
+    id: 'watermelon-agua-fresca',
+    name: 'Watermelon Agua Fresca',
+    kicker: 'The Cooldown',
+    accent: '#FF6B8A',
+    liquid: ['#FF8FA3', '#FF4E77', '#D8264C'],
+    garnish: 'watermelon',
+    strawColor: '#7FCF4B',
+    tagline: 'Ninety-percent watermelon, one-hundred-percent summer.',
+    time: '6 min',
+    serves: '4',
+    difficulty: 'Very easy',
+    persona: 'The Chill One',
+    personaDesc: "Nothing rattles you. Refreshing, unhurried, and quietly essential — every group needs the person who keeps everyone cool.",
+    blurb: 'Blended watermelon, lime, and a whisper of mint.',
+    ingredients: [
+      '4 cups cubed seedless watermelon',
+      '2 cups cold water',
+      'Juice of 1 lime',
+      '1–2 tbsp honey or agave (optional)',
+      'Fresh mint, ice, and a watermelon wedge'
+    ],
+    steps: [
+      'Blend the watermelon with the water until completely smooth.',
+      'Strain through a fine sieve if you like it silky (optional).',
+      'Stir in the lime juice and sweetener to taste.',
+      'Chill well, then pour over ice.',
+      'Top with torn mint and a little watermelon wedge on the rim.'
+    ],
+    fact: 'Agua fresca means "fresh water" in Spanish. It is the classic Mexican way to stretch ripe fruit into a whole pitcher of refreshment.'
+  },
+  {
+    id: 'cucumber-mint-cooler',
+    name: 'Cucumber Mint Cooler',
+    kicker: 'The Spa Day',
+    accent: '#7FCF4B',
+    liquid: ['#CDE8A6', '#8FC63D', '#5FA524'],
+    garnish: 'cucumber',
+    strawColor: '#16C0C0',
+    tagline: 'The most refreshing thing you will drink all week.',
+    time: '5 min',
+    serves: '2',
+    difficulty: 'Easy',
+    persona: 'The Cool Cucumber',
+    personaDesc: "Effortlessly composed. You're the calm, clean-cut friend who somehow always looks put-together — and makes everyone else feel it too.",
+    blurb: 'Crisp cucumber, bright mint, and sparkling lime.',
+    ingredients: [
+      '1/2 cucumber, sliced (plus more to garnish)',
+      '10 fresh mint leaves',
+      '1 oz lime juice',
+      '1 tsp honey or simple syrup',
+      'Sparkling water and ice'
+    ],
+    steps: [
+      'Muddle the cucumber, mint, and honey gently in the bottom of a glass.',
+      'Add the lime juice and a big scoop of ice.',
+      'Top with sparkling water.',
+      'Stir to combine and release the mint aroma.',
+      'Garnish with a cucumber slice and a mint sprig.'
+    ],
+    fact: 'Cucumbers are about 96% water, which is why this cooler hydrates as fast as it refreshes on a hot day.'
+  }
+];
+
+const byId = Object.fromEntries(DRINKS.map(d => [d.id, d]));
+
+/* ---------------- Views ---------------- */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function homeView() {
+  const star = byId['sunset-sparkler'];
+  const cards = DRINKS.map(d => `
+    <a class="drink-card floatless" href="#/drink/${d.id}" style="--cardaccent:${d.accent}">
+      ${d.featured ? '<span class="badge-featured">Signature</span>' : ''}
+      ${glassSVG(d, {tag:'-card'})}
+      <span class="kicker">${esc(d.kicker)}</span>
+      <h3>${esc(d.name)}</h3>
+      <p>${esc(d.blurb)}</p>
+      <span class="go">See the recipe →</span>
+    </a>`).join('');
+
+  return `
+  <section class="hero">
+    <div class="sunburst"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">No proof · all summer</span>
+        <h1>Cool drinks for <span class="pop">hot days</span>.</h1>
+        <p class="lede">Camila's little corner of the internet for zero-alcohol summer drinks that taste like a day off. Bright, fizzy, and ridiculously easy to make.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#/drink/sunset-sparkler">Meet the Sunset Sparkler</a>
+          <a class="btn btn-ghost" href="#/quiz">Find my drink</a>
+        </div>
+      </div>
+      <div class="hero-star">
+        <div class="floaty">${glassSVG(star, {tag:'-hero', sunglasses:true, full:true, noStraw:false})}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The Menu</span>
+        <h2>Pick your poison (there is none)</h2>
+        <p>Seven summer sippers, every one of them alcohol-free. Tap any drink to open its full recipe.</p>
+      </div>
+      <div class="menu-grid">${cards}</div>
+    </div>
+  </section>`;
+}
+
+function detailView(id) {
+  const d = byId[id];
+  if (!d) return notFoundView();
+  const ings = d.ingredients.map(i => `<li>${esc(i)}</li>`).join('');
+  const steps = d.steps.map(s => `<li>${esc(s)}</li>`).join('');
+  return `
+  <div class="wrap">
+    <a class="back" href="#/">← Back to the menu</a>
+    <div class="detail">
+      <div class="detail-visual" style="--cardaccent:${d.accent}">
+        ${glassSVG(d, {tag:'-detail', sunglasses: d.id==='sunset-sparkler'})}
+      </div>
+      <div class="detail-copy">
+        <span class="eyebrow">${esc(d.kicker)} · Non-alcoholic</span>
+        <h1>${esc(d.name)}</h1>
+        <p class="tagline">${esc(d.tagline)}</p>
+        <div class="meta-row">
+          <span class="chip">⏱ ${esc(d.time)}</span>
+          <span class="chip">🥂 Serves ${esc(d.serves)}</span>
+          <span class="chip">✨ ${esc(d.difficulty)}</span>
+        </div>
+        <div class="recipe-cols">
+          <div>
+            <h3>You'll need</h3>
+            <ul class="ingredients">${ings}</ul>
+          </div>
+          <div>
+            <h3>Make it</h3>
+            <ol class="steps">${steps}</ol>
+          </div>
+        </div>
+        <div class="funfact">
+          <strong>Good to know</strong>
+          <p>${esc(d.fact)}</p>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function quizView() {
+  // random every render / refresh
+  const d = DRINKS[Math.floor(Math.random() * DRINKS.length)];
+  return `
+  <div class="wrap quiz">
+    <div class="sec-head">
+      <span class="eyebrow">The Summer-Drink Oracle</span>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.8rem)">What's your summer drink?</h2>
+      <p>No questions, no quiz, no rules. The oracle just knows. Refresh the page for a whole new destiny.</p>
+    </div>
+    <div class="result-card" style="--cardaccent:${d.accent}">
+      <div class="pers">Today you are…</div>
+      ${glassSVG(d, {tag:'-quiz', sunglasses: d.id==='sunset-sparkler'})}
+      <h2>${esc(d.persona)}</h2>
+      <p class="desc">${esc(d.personaDesc)}</p>
+      <div class="quiz-actions">
+        <a class="btn btn-primary" href="#/drink/${d.id}">Get the ${esc(d.name)} →</a>
+        <button class="btn btn-ghost" type="button" id="shuffle">🎲 Shuffle again</button>
+      </div>
+    </div>
+    <p class="refresh-note">Psst — every refresh pours you a different summer drink.</p>
+  </div>`;
+}
+
+function notFoundView() {
+  return `<div class="wrap block" style="text-align:center">
+    <div class="sec-head"><span class="eyebrow">Oops</span><h2>That drink slid off the tray</h2>
+    <p>We couldn't find that one. Head back and pick another.</p></div>
+    <div style="text-align:center"><a class="btn btn-primary" href="#/">Back to the menu</a></div>
+  </div>`;
+}
+
+/* ---------------- Router ---------------- */
+function bindShuffle() {
+  const shuffle = document.getElementById('shuffle');
+  if (shuffle) shuffle.addEventListener('click', () => {
+    const app = document.getElementById('app');
+    app.innerHTML = quizView();
+    app.style.animation = 'none'; void app.offsetWidth; app.style.animation = '';
+    bindShuffle();
+  });
+}
+
+function route() {
+  const app = document.getElementById('app');
+  const hash = location.hash.replace(/^#/, '') || '/';
+  const parts = hash.split('/').filter(Boolean);
+  let html;
+  if (parts[0] === 'drink' && parts[1]) html = detailView(parts[1]);
+  else if (parts[0] === 'quiz') html = quizView();
+  else html = homeView();
+  app.innerHTML = html;
+  app.style.animation = 'none'; void app.offsetWidth; app.style.animation = '';
+  window.scrollTo(0, 0);
+  bindShuffle();
+}
+
+window.addEventListener('hashchange', route);
+window.addEventListener('DOMContentLoaded', route);
+if (document.readyState !== 'loading') route();
+</script>
+</body>
+</html>
